@@ -1,9 +1,9 @@
-
-<html lang="en" class="dark scroll-smooth">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prasun Neupane | BIT Student & Developer</title>
+    <title>StackCraft B2B | Cloud & Enterprise SaaS Intelligence Platform</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -12,588 +12,919 @@
             theme: {
                 extend: {
                     colors: {
-                        slate: {
-                            850: '#151f32',
-                            900: '#0f172a',
-                            950: '#080d1a',
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
                         },
-                        cyan: {
-                            400: '#38bdf8',
-                            500: '#06b6d4',
+                        slate: {
+                            850: '#111827',
+                            950: '#030712'
                         }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
                     }
                 }
             }
-        }</script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+        }
+    </script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <!-- Chart.js for ROI Calculator -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        
-        /* Custom scrollbar for modern feel */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f172a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #38bdf8;
-        }
-
-        /* Glassmorphism styling */
         .glass-card {
-            background: rgba(30, 41, 59, 0.7);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(229, 231, 235, 0.8);
         }
-
-        .glass-nav {
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+        .dark .glass-card {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(55, 65, 81, 0.5);
         }
-
-        /* Ambient Glow Effect */
-        .glow-effect {
-            position: relative;
+        .ad-shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
         }
-        .glow-effect::before {
-            content: '';
-            position: absolute;
-            top: -2px; left: -2px; right: -2px; bottom: -2px;
-            background: linear-gradient(45deg, #38bdf8, #06b6d4, #3b82f6);
-            border-radius: inherit;
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        .glow-effect:hover::before {
-            opacity: 0.6;
-        }
-        
-        /* Pulse Animation for Status */
-        @keyframes pulse-slow {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(0.95); }
-        }
-        .animate-pulse-slow {
-            animation: pulse-slow 2s infinite ease-in-out;
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
         }
     </style>
 </head>
-<body class="bg-slate-900 text-slate-100 antialiased selection:bg-cyan-500 selection:text-slate-900 min-h-screen flex flex-col justify-between overflow-x-hidden">
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-950 dark:text-gray-100 font-sans antialiased transition-colors duration-200">
 
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+    <!-- Top Announcement / High-Paying Ad Bar -->
+    <div class="bg-gradient-to-r from-brand-900 via-indigo-900 to-slate-900 text-white text-xs md:text-sm py-2.5 px-4 text-center relative overflow-hidden border-b border-indigo-500/20">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2 mx-auto">
+                <span class="bg-amber-400 text-slate-950 font-bold px-2 py-0.5 rounded-full text-[10px] tracking-wider uppercase">Sponsored</span>
+                <span>🔥 <strong>Hostinger Enterprise Cloud:</strong> Get up to 75% Off + Free Domain & Dedicated IP for Teams!</span>
+                <a href="#sponsor-link" onclick="trackAdClick('Hostinger Banner Top')" class="underline hover:text-amber-300 font-medium ml-2 flex items-center gap-1">
+                    Claim Deal <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+            <button onclick="this.parentElement.parentElement.remove()" class="text-gray-400 hover:text-white text-xs px-2 py-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </div>
 
-    <!-- Navigation Bar -->
-    <nav class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-slate-800/80 transition-all duration-300">
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
-                <!-- Logo / Brand -->
-                <a href="#" class="flex items-center space-x-2 group">
-                    <span class="text-xl font-bold tracking-wider text-white">
-                        PRASUN<span class="text-cyan-400 font-extrabold">.DEV</span>
-                    </span>
-                </a>
-
-                <!-- Desktop Navigation Links -->
-                <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
-                    <a href="#about" class="text-slate-300 hover:text-cyan-400 transition-colors duration-200">About</a>
-                    <a href="#skills" class="text-slate-300 hover:text-cyan-400 transition-colors duration-200">Skills</a>
-                    <a href="#projects" class="text-slate-300 hover:text-cyan-400 transition-colors duration-200">Projects</a>
-                    <a href="#education" class="text-slate-300 hover:text-cyan-400 transition-colors duration-200">Education</a>
-                    <a href="#contact" class="px-4 py-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-900 transition-all duration-200">
-                        Get In Touch
-                    </a>
+                
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-brand-500/30">
+                        <i class="fa-solid fa-layer-group text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">StackCraft</span>
+                        <span class="text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 px-1.5 py-0.5 rounded font-mono ml-1 border border-gray-200 dark:border-gray-700">B2B</span>
+                    </div>
                 </div>
 
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-400 hover:text-white focus:outline-none" aria-label="Toggle Menu">
-                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                <!-- Desktop Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-md mx-8 relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                    <input type="text" id="headerSearchInput" onkeyup="handleSearch(this.value)" placeholder="Search 500+ Cloud Providers, CRMs, APIs & Security Tools..." class="w-full pl-10 pr-4 py-2 text-sm bg-gray-100 dark:bg-slate-800/80 border border-transparent focus:border-brand-500 focus:bg-white dark:focus:bg-slate-900 rounded-lg outline-none transition-all">
+                </div>
+
+                <!-- Controls & CTA -->
+                <div class="flex items-center gap-3">
+                    <!-- Currency Selector -->
+                    <select id="currencySelect" onchange="changeCurrency(this.value)" class="text-xs font-semibold bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 rounded-lg px-2.5 py-2 outline-none cursor-pointer hover:border-brand-500 transition">
+                        <option value="USD">$ USD</option>
+                        <option value="NPR">Rs NPR</option>
+                        <option value="EUR">€ EUR</option>
+                    </select>
+
+                    <!-- Dark Mode Toggle -->
+                    <button onclick="toggleDarkMode()" class="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-moon dark:hidden"></i>
+                        <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                    </button>
+
+                    <!-- Compare Drawer Counter Badge -->
+                    <button onclick="openCompareModal()" class="relative p-2 text-brand-600 bg-brand-50 dark:bg-brand-900/30 rounded-lg hover:bg-brand-100 transition flex items-center gap-2 px-3">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="text-xs font-semibold hidden sm:inline">Compare</span>
+                        <span id="compareCountBadge" class="bg-brand-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                    </button>
+
+                    <!-- Submit Tool CTA -->
+                    <button onclick="openModal('submitModal')" class="hidden lg:flex items-center gap-2 bg-slate-900 hover:bg-slate-800 dark:bg-brand-600 dark:hover:bg-brand-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-md">
+                        <i class="fa-solid fa-plus text-xs"></i> Submit Tool
                     </button>
                 </div>
             </div>
         </div>
+    </header>
 
-        <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
-            <a href="#about" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800">About</a>
-            <a href="#skills" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800">Skills</a>
-            <a href="#projects" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800">Projects</a>
-            <a href="#education" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-800">Education</a>
-            <a href="#contact" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 text-center">Get In Touch</a>
+    <!-- Category Quick Bar -->
+    <nav class="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-gray-800 py-2.5 overflow-x-auto no-scrollbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 text-xs font-medium min-w-max">
+            <button onclick="filterCategory('all')" class="category-btn active px-3.5 py-1.5 rounded-full bg-brand-600 text-white transition">All Solutions</button>
+            <button onclick="filterCategory('cloud')" class="category-btn px-3.5 py-1.5 rounded-full bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition">Cloud & Hosting</button>
+            <button onclick="filterCategory('crm')" class="category-btn px-3.5 py-1.5 rounded-full bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition">CRM & Sales</button>
+            <button onclick="filterCategory('dev')" class="category-btn px-3.5 py-1.5 rounded-full bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition">Developer APIs</button>
+            <button onclick="filterCategory('security')" class="category-btn px-3.5 py-1.5 rounded-full bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition">Cybersecurity & VPN</button>
+            <button onclick="filterCategory('fintech')" class="category-btn px-3.5 py-1.5 rounded-full bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 transition">Payments & Billing</button>
         </div>
     </nav>
 
-    <!-- Main Content Container -->
-    <main class="pt-16">
+    <!-- Main Body Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
 
-        <!-- HERO SECTION -->
-        <section class="relative min-h-[90vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20 overflow-hidden">
-            <!-- Background Radial Lighting -->
-            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-            <div class="absolute bottom-10 right-10 w-[300px] h-[300px] bg-blue-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <!-- Hero Section -->
+        <section class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900 via-slate-850 to-indigo-950 text-white p-8 sm:p-12 border border-slate-800 shadow-2xl">
+            <div class="absolute -right-20 -top-20 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -bottom-20 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-            <div class="max-w-4xl mx-auto text-center z-10">
-                <!-- Status Badge -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-cyan-500/30 text-xs font-semibold text-cyan-400 mb-8 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse-slow"></span>
-                    Portfolio V2 Under Active Maintenance & Deployment
+            <div class="max-w-3xl space-y-6 relative z-10">
+                <div class="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/30 text-brand-300 text-xs font-semibold px-3 py-1 rounded-full">
+                    <i class="fa-solid fa-circle-check text-brand-400"></i> Verified Enterprise B2B SaaS Benchmarks 2026
                 </div>
-
-                <!-- Main Greeting -->
-                <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-6">
-                    Hi, I'm <span class="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">Prasun Neupane</span>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                    Find, Compare & Calculate <span class="bg-gradient-to-r from-brand-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">B2B Cloud Tech</span> Stack Costs.
                 </h1>
-
-                <!-- Subtitle -->
-                <p class="text-lg sm:text-xl md:text-2xl font-medium text-slate-300 mb-8 max-w-2xl mx-auto leading-relaxed">
-                    BIT Student <span class="text-cyan-400">|</span> Aspiring Software Developer <span class="text-cyan-400">|</span> Tech Enthusiast
+                <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                    Unbiased benchmarks for engineering leaders, CTOs, and IT buyers. Calculate cloud migration ROI, compare software specs side-by-side, and request enterprise quotes directly.
                 </p>
 
-                <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-10">
-                    Crafting reliable database architectures, automating tasks with Python, and building efficient code solutions.
+                <!-- Search Input in Hero -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="heroSearchInput" onkeyup="handleSearch(this.value)" placeholder="Search by tool name, e.g. AWS, Cloudflare, HubSpot..." class="w-full pl-11 pr-4 py-3.5 bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder-gray-400 rounded-xl outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                    </div>
+                    <a href="#roi-calculator" class="bg-brand-600 hover:bg-brand-500 text-white font-semibold px-6 py-3.5 rounded-xl text-sm transition text-center shadow-lg shadow-brand-600/30 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-calculator"></i> Launch ROI Estimator
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-6 pt-4 text-xs text-gray-400 font-medium">
+                    <span><i class="fa-solid fa-shield-halved text-emerald-400 mr-1.5"></i> 100% Unbiased Audits</span>
+                    <span><i class="fa-solid fa-bolt text-amber-400 mr-1.5"></i> Live Pricing Feed</span>
+                    <span><i class="fa-solid fa-users text-indigo-400 mr-1.5"></i> 12,000+ IT Reviews</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Sponsored Featured Display Ad Space (High CPM Simulation) -->
+        <section class="glass-card rounded-2xl p-4 sm:p-6 relative overflow-hidden shadow-md">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 flex items-center justify-center text-white text-2xl font-bold shrink-0 shadow-lg">
+                        <i class="fa-solid fa-cloud"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded border border-amber-300 dark:border-amber-700">SPONSORED PLATFORM</span>
+                            <span class="text-xs text-gray-400"><i class="fa-solid fa-star text-amber-400"></i> 4.9/5 Rating</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mt-1">Cloudflare Zero Trust & Secure Web Gateway</h3>
+                        <p class="text-xs text-gray-600 dark:text-gray-300 mt-0.5">Protect users, devices, and corporate networks anywhere. Replace legacy VPNs with fast, zero-trust infrastructure.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0 w-full md:w-auto justify-end border-t md:border-t-0 pt-3 md:pt-0 border-gray-200 dark:border-gray-800">
+                    <span class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-lg">Up to 50 Users Free</span>
+                    <a href="#cloudflare-ad" onclick="trackAdClick('Cloudflare Hero Banner')" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow-md flex items-center gap-2">
+                        Get Started Free <i class="fa-solid fa-external-link text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main B2B Tool Comparison Grid -->
+        <section class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold tracking-tight">Enterprise B2B Software Directory</h2>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Showing top verified tools with real-time pricing breakdown.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <label for="sortSelect" class="text-xs font-medium text-gray-500">Sort by:</label>
+                    <select id="sortSelect" onchange="sortTools(this.value)" class="text-xs font-semibold bg-white dark:bg-slate-900 border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 outline-none">
+                        <option value="featured">Featured First</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Software Cards Container -->
+            <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Javascript will render tool cards here dynamically -->
+            </div>
+        </section>
+
+        <!-- Inline B2B Banner Advert Space -->
+        <section class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-xl border border-blue-800">
+            <div class="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 text-center lg:text-left">
+                    <span class="bg-amber-400 text-slate-950 font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full">Featured Ad Partner</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold">Scalable AWS Infrastructure Built for High-Traffic Apps</h3>
+                    <p class="text-xs sm:text-sm text-blue-200 max-w-xl">Claim up to $5,000 in AWS Cloud Credits when you activate your enterprise account through StackCraft B2B.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="#aws-credit-claim" onclick="trackAdClick('AWS $5k Credits Ad')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3 rounded-xl text-xs transition shadow-lg flex items-center gap-2">
+                        <i class="fa-solid fa-gift"></i> Claim $5,000 Credits
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- B2B ROI & Hosting Cost Calculator Tool Section -->
+        <section id="roi-calculator" class="glass-card rounded-3xl p-6 sm:p-10 border border-gray-200 dark:border-gray-800 shadow-xl space-y-8">
+            <div class="max-w-3xl space-y-2">
+                <div class="inline-flex items-center gap-2 text-brand-600 dark:text-brand-400 text-xs font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-calculator"></i> Interactive Financial Engineering Utility
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">B2B Infrastructure & SaaS Cost Estimator</h2>
+                <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+                    Calculate monthly and annual operational expenditure comparing custom Self-Hosted/On-Premise infrastructure against Managed B2B Cloud SaaS setups.
                 </p>
-
-                <!-- Call to Action Buttons -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-cyan-500 text-slate-950 font-bold hover:bg-cyan-400 transition-all duration-200 shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2">
-                        View Projects <i class="fa-solid fa-arrow-right text-sm"></i>
-                    </a>
-                    <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-800 text-slate-200 font-semibold border border-slate-700 hover:bg-slate-700 hover:text-white transition-all duration-200 flex items-center justify-center gap-2">
-                        Get in Touch <i class="fa-solid fa-envelope text-sm"></i>
-                    </a>
-                </div>
             </div>
-        </section>
 
-        <!-- ABOUT ME SECTION -->
-        <section id="about" class="py-20 bg-slate-900/50 border-t border-slate-800/50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">About Me</h2>
-                    <div class="w-16 h-1 bg-cyan-400 mx-auto rounded-full"></div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <!-- Bio Text -->
-                    <div class="lg:col-span-7 space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
-                        <p>
-                            Hello! I am a dedicated <strong class="text-white">Bachelor of Information Technology (BIT)</strong> student deeply passionate about computing, logical system design, and software engineering.
-                        </p>
-                        <p>
-                            My primary technical focus centers around relational database systems (SQL), structuring algorithmically optimized code in Python and C, and creating modern web applications. I thrive on translating abstract technical challenges into scalable, functional software.
-                        </p>
-                        <p class="text-slate-400 text-sm sm:text-base">
-                            When I'm not studying software structures or tuning database models, I explore emerging web technologies and modern scripting tools to streamline modern workflows.
-                        </p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Calculator Controls -->
+                <div class="lg:col-span-7 space-y-6 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+                    
+                    <!-- Slider 1: Team Size -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs font-semibold">
+                            <label class="text-gray-700 dark:text-gray-300">Team Size / Seats:</label>
+                            <span id="seatCountVal" class="text-brand-600 dark:text-brand-400 font-mono text-sm font-bold">25 Seats</span>
+                        </div>
+                        <input type="range" id="seatSlider" min="5" max="250" value="25" oninput="updateCalculator()" class="w-full accent-brand-600 cursor-pointer">
                     </div>
 
-                    <!-- Core Strengths Highlight Grid -->
-                    <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-                        <div class="glass-card p-5 rounded-xl border border-slate-700/50 hover:border-cyan-500/40 transition-all">
-                            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-3 text-xl">
-                                <i class="fa-solid fa-database"></i>
-                            </div>
-                            <h3 class="font-semibold text-white mb-1">Database Design</h3>
-                            <p class="text-xs text-slate-400">Normalization, SQL queries, & Schema modeling</p>
+                    <!-- Slider 2: Monthly API Requests / Traffic -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs font-semibold">
+                            <label class="text-gray-700 dark:text-gray-300">Monthly Web Traffic / API Requests:</label>
+                            <span id="trafficVal" class="text-brand-600 dark:text-brand-400 font-mono text-sm font-bold">2.5 Million</span>
                         </div>
+                        <input type="range" id="trafficSlider" min="1" max="50" value="5" oninput="updateCalculator()" class="w-full accent-brand-600 cursor-pointer">
+                    </div>
 
-                        <div class="glass-card p-5 rounded-xl border border-slate-700/50 hover:border-cyan-500/40 transition-all">
-                            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-3 text-xl">
-                                <i class="fa-solid fa-code"></i>
-                            </div>
-                            <h3 class="font-semibold text-white mb-1">Clean Code</h3>
-                            <p class="text-xs text-slate-400">Structured C & Python programming practices</p>
+                    <!-- Slider 3: Cloud Storage Required -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs font-semibold">
+                            <label class="text-gray-700 dark:text-gray-300">Cloud Storage / Database (GB):</label>
+                            <span id="storageVal" class="text-brand-600 dark:text-brand-400 font-mono text-sm font-bold">500 GB</span>
                         </div>
+                        <input type="range" id="storageSlider" min="50" max="5000" step="50" value="500" oninput="updateCalculator()" class="w-full accent-brand-600 cursor-pointer">
+                    </div>
 
-                        <div class="glass-card p-5 rounded-xl border border-slate-700/50 hover:border-cyan-500/40 transition-all">
-                            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-3 text-xl">
-                                <i class="fa-solid fa-lightbulb"></i>
-                            </div>
-                            <h3 class="font-semibold text-white mb-1">Problem Solving</h3>
-                            <p class="text-xs text-slate-400">Data Structures & logical analysis</p>
-                        </div>
-
-                        <div class="glass-card p-5 rounded-xl border border-slate-700/50 hover:border-cyan-500/40 transition-all">
-                            <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-3 text-xl">
-                                <i class="fa-solid fa-laptop-code"></i>
-                            </div>
-                            <h3 class="font-semibold text-white mb-1">Web Tech</h3>
-                            <p class="text-xs text-slate-400">Modern responsive frontend layouts</p>
+                    <!-- Service Level SLA Requirement -->
+                    <div class="space-y-2 pt-2">
+                        <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300">Required SLA Availability Target:</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button onclick="setSla('99.9')" id="sla999" class="sla-btn active py-2 rounded-lg border text-xs font-bold text-center border-brand-600 bg-brand-50 text-brand-600 dark:bg-brand-900/40 dark:text-brand-300">99.9% Uptime</button>
+                            <button onclick="setSla('99.99')" id="sla9999" class="sla-btn py-2 rounded-lg border text-xs font-bold text-center border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400">99.99% Enterprise</button>
+                            <button onclick="setSla('99.999')" id="sla99999" class="sla-btn py-2 rounded-lg border text-xs font-bold text-center border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400">99.999% Mission-Critical</button>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- SKILLS SECTION -->
-        <section id="skills" class="py-20 bg-slate-900">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">Skills & Technologies</h2>
-                    <p class="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">The foundational languages, databases, and tools I use in my development journey.</p>
-                    <div class="w-16 h-1 bg-cyan-400 mx-auto rounded-full mt-4"></div>
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
-                    <!-- Skill Card 1: SQL -->
-                    <div class="glass-card p-6 rounded-2xl text-center border border-slate-800 hover:border-cyan-500/50 hover:-translate-y-1 transition-all group">
-                        <div class="w-14 h-14 mx-auto rounded-full bg-slate-800 group-hover:bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-2xl mb-4 transition-colors">
-                            <i class="fa-solid fa-server"></i>
-                        </div>
-                        <h3 class="font-bold text-white group-hover:text-cyan-400 transition-colors">SQL / Relational DB</h3>
-                        <p class="text-xs text-slate-400 mt-1">Queries & Schemas</p>
-                    </div>
-
-                    <!-- Skill Card 2: Python -->
-                    <div class="glass-card p-6 rounded-2xl text-center border border-slate-800 hover:border-cyan-500/50 hover:-translate-y-1 transition-all group">
-                        <div class="w-14 h-14 mx-auto rounded-full bg-slate-800 group-hover:bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-2xl mb-4 transition-colors">
-                            <i class="fa-brands fa-python"></i>
-                        </div>
-                        <h3 class="font-bold text-white group-hover:text-cyan-400 transition-colors">Python</h3>
-                        <p class="text-xs text-slate-400 mt-1">Automation & Scripts</p>
-                    </div>
-
-                    <!-- Skill Card 3: C Language -->
-                    <div class="glass-card p-6 rounded-2xl text-center border border-slate-800 hover:border-cyan-500/50 hover:-translate-y-1 transition-all group">
-                        <div class="w-14 h-14 mx-auto rounded-full bg-slate-800 group-hover:bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-2xl mb-4 transition-colors">
-                            <i class="fa-solid fa-c"></i>
-                        </div>
-                        <h3 class="font-bold text-white group-hover:text-cyan-400 transition-colors">C Language</h3>
-                        <p class="text-xs text-slate-400 mt-1">Core Fundamentals</p>
-                    </div>
-
-                    <!-- Skill Card 4: HTML5 / CSS3 -->
-                    <div class="glass-card p-6 rounded-2xl text-center border border-slate-800 hover:border-cyan-500/50 hover:-translate-y-1 transition-all group">
-                        <div class="w-14 h-14 mx-auto rounded-full bg-slate-800 group-hover:bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-2xl mb-4 transition-colors">
-                            <i class="fa-brands fa-html5"></i>
-                        </div>
-                        <h3 class="font-bold text-white group-hover:text-cyan-400 transition-colors">HTML / CSS</h3>
-                        <p class="text-xs text-slate-400 mt-1">Modern UI & Tailwind</p>
-                    </div>
-
-                    <!-- Skill Card 5: JavaScript -->
-                    <div class="glass-card p-6 rounded-2xl text-center border border-slate-800 hover:border-cyan-500/50 hover:-translate-y-1 transition-all group">
-                        <div class="w-14 h-14 mx-auto rounded-full bg-slate-800 group-hover:bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-2xl mb-4 transition-colors">
-                            <i class="fa-brands fa-js"></i>
-                        </div>
-                        <h3 class="font-bold text-white group-hover:text-cyan-400 transition-colors">JavaScript</h3>
-                        <p class="text-xs text-slate-400 mt-1">DOM & Interactivity</p>
-                    </div>
-
-                    <!-- Skill Card 6: Git -->
-                    <div class="glass-card p-6 rounded-2xl text-center border border-slate-800 hover:border-cyan-500/50 hover:-translate-y-1 transition-all group">
-                        <div class="w-14 h-14 mx-auto rounded-full bg-slate-800 group-hover:bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-2xl mb-4 transition-colors">
-                            <i class="fa-brands fa-git-alt"></i>
-                        </div>
-                        <h3 class="font-bold text-white group-hover:text-cyan-400 transition-colors">Git / GitHub</h3>
-                        <p class="text-xs text-slate-400 mt-1">Version Control</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROJECTS SECTION -->
-        <section id="projects" class="py-20 bg-slate-900/50 border-t border-slate-800/50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">Featured Projects</h2>
-                    <p class="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">Selected academic and personal projects demonstrating code architecture and data management.</p>
-                    <div class="w-16 h-1 bg-cyan-400 mx-auto rounded-full mt-4"></div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Project 1 -->
-                    <div class="glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-cyan-500/40 transition-all duration-300 flex flex-col justify-between group">
-                        <div class="p-6">
-                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-database"></i>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Database Management System</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                Relational schema design and query optimization system built to streamline storage, ensure data integrity, and execute complex relational joins efficiently.
-                            </p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-cyan-300 border border-slate-700">SQL</span>
-                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-cyan-300 border border-slate-700">MySQL</span>
-                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-cyan-300 border border-slate-700">Relational Modeling</span>
-                            </div>
-                        </div>
-                        <div class="px-6 py-4 bg-slate-800/40 border-t border-slate-800 flex items-center justify-between text-xs font-semibold text-slate-300">
-                            <span>Academic Project</span>
-                            <span class="text-cyan-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                                Details <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Project 2 -->
-                    <div class="glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-cyan-500/40 transition-all duration-300 flex flex-col justify-between group">
-                        <div class="p-6">
-                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-terminal"></i>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Python Utility & Automation Scripts</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                A suite of command-line tools designed for file management, automated data cleaning, and repetitive system operations using Python modules.
-                            </p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-cyan-300 border border-slate-700">Python 3</span>
-                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-cyan-300 border border-slate-700">File I/O</span>
-                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-cyan-300 border border-slate-700">Automation</span>
-                            </div>
-                        </div>
-                        <div class="px-6 py-4 bg-slate-800/40 border-t border-slate-800 flex items-center justify-between text-xs font-semibold text-slate-300">
-                            <span>Personal Project</span>
-                            <span class="text-cyan-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                                Details <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Project 3 -->
-                    <div class="glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-cyan-500/40 transition-all duration-300 flex flex-col justify-between group">
-                        <div class="p-6">
-                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-globe"></i>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Modern Web Portfolio & Interfaces</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                Responsive web layout crafted with clean semantic HTML, utility-first CSS, and smooth dynamic JavaScript UI interactions.
-                            </p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-cyan-300 border border-slate-700">HTML5</span>
-                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-cyan-300 border border-slate-700">Tailwind CSS</span>
-                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-cyan-300 border border-slate-700">JavaScript</span>
-                            </div>
-                        </div>
-                        <div class="px-6 py-4 bg-slate-800/40 border-t border-slate-800 flex items-center justify-between text-xs font-semibold text-slate-300">
-                            <span>Web Design</span>
-                            <span class="text-cyan-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                                Live Preview <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- EDUCATION SECTION -->
-        <section id="education" class="py-20 bg-slate-900">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">Education & Academic Focus</h2>
-                    <p class="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">Foundational academic background forming my core engineering principles.</p>
-                    <div class="w-16 h-1 bg-cyan-400 mx-auto rounded-full mt-4"></div>
-                </div>
-
-                <div class="relative border-l-2 border-slate-800 ml-4 sm:ml-8 pl-6 sm:pl-8 space-y-10">
-                    <!-- Education Item 1 -->
-                    <div class="relative group">
-                        <!-- Timeline Pin -->
-                        <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-5 h-5 rounded-full bg-slate-900 border-2 border-cyan-400 group-hover:scale-125 transition-transform"></div>
+                <!-- ROI Chart & Summary Output -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-6 rounded-2xl flex flex-col justify-between shadow-lg border border-slate-800 space-y-6">
+                    <div>
+                        <h3 class="text-base font-bold flex items-center justify-between border-b border-gray-800 pb-3">
+                            <span>Cost Comparison Breakdown</span>
+                            <span class="text-[10px] bg-brand-500/20 text-brand-300 px-2 py-0.5 rounded font-mono">Per Month</span>
+                        </h3>
                         
-                        <div class="glass-card p-6 rounded-2xl border border-slate-800">
-                            <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Undergraduate Degree</span>
-                            <h3 class="text-xl font-bold text-white mt-1">Bachelor of Information Technology (BIT)</h3>
-                            <p class="text-slate-400 text-sm mt-1">Ongoing University Studies</p>
-                            
-                            <div class="mt-4 pt-4 border-t border-slate-800/80">
-                                <h4 class="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Key Coursework & Competencies:</h4>
-                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-400">
-                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> Relational Database Management (RDBMS)</li>
-                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> Data Structures & Algorithms</li>
-                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> Software Engineering Principles</li>
-                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400"></i> Object-Oriented Logic</li>
-                                </ul>
-                            </div>
+                        <div class="h-44 mt-4">
+                            <canvas id="roiChart"></canvas>
                         </div>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-gray-400">Estimated Self-Hosted Cost:</span>
+                            <span id="selfHostCost" class="font-mono font-semibold text-gray-300">$1,450/mo</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-gray-400">Managed B2B SaaS Cost:</span>
+                            <span id="saasCost" class="font-mono font-semibold text-brand-400">$890/mo</span>
+                        </div>
+                        <div class="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-center justify-between">
+                            <div>
+                                <div class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Projected Annual Savings</div>
+                                <div id="savingsVal" class="text-lg font-extrabold text-emerald-300">$6,720 / year</div>
+                            </div>
+                            <i class="fa-solid fa-piggy-bank text-2xl text-emerald-400"></i>
+                        </div>
+
+                        <button onclick="openModal('quoteModal')" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-3 rounded-xl text-xs transition shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-invoice"></i> Request Official Enterprise Quote
+                        </button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- CONTACT SECTION -->
-        <section id="contact" class="py-20 bg-slate-900/50 border-t border-slate-800/50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">Get In Touch</h2>
-                    <p class="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">Have a question or want to collaborate? Send a message below.</p>
-                    <div class="w-16 h-1 bg-cyan-400 mx-auto rounded-full mt-4"></div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                    <!-- Contact Info -->
-                    <div class="lg:col-span-5 space-y-6">
-                        <div class="glass-card p-6 rounded-2xl border border-slate-800 flex items-start gap-4">
-                            <div class="p-3 rounded-xl bg-cyan-500/10 text-cyan-400 text-xl">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-white">Email Me</h3>
-                                <p class="text-sm text-slate-400 mt-1">prasun.neupane@example.com</p>
-                            </div>
-                        </div>
-
-                        <div class="glass-card p-6 rounded-2xl border border-slate-800 flex items-start gap-4">
-                            <div class="p-3 rounded-xl bg-cyan-500/10 text-cyan-400 text-xl">
-                                <i class="fa-solid fa-graduation-cap"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-white">Academic Status</h3>
-                                <p class="text-sm text-slate-400 mt-1">BIT Scholar & IT Developer</p>
-                            </div>
-                        </div>
-
-                        <!-- Social Links -->
-                        <div class="glass-card p-6 rounded-2xl border border-slate-800">
-                            <h3 class="font-semibold text-white mb-4">Connect on Socials</h3>
-                            <div class="flex items-center gap-4">
-                                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 flex items-center justify-center text-slate-300 text-lg transition-all" aria-label="GitHub">
-                                    <i class="fa-brands fa-github"></i>
-                                </a>
-                                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 flex items-center justify-center text-slate-300 text-lg transition-all" aria-label="LinkedIn">
-                                    <i class="fa-brands fa-linkedin-in"></i>
-                                </a>
-                                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 flex items-center justify-center text-slate-300 text-lg transition-all" aria-label="Twitter">
-                                    <i class="fa-brands fa-x-twitter"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Contact Form -->
-                    <div class="lg:col-span-7">
-                        <form id="contact-form" class="glass-card p-8 rounded-2xl border border-slate-800 space-y-6">
-                            <div>
-                                <label for="name" class="block text-sm font-medium text-slate-300 mb-2">Your Name</label>
-                                <input type="text" id="name" required class="w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors" placeholder="e.g. Alex Smith">
-                            </div>
-
-                            <div>
-                                <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Your Email</label>
-                                <input type="email" id="email" required class="w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors" placeholder="alex@example.com">
-                            </div>
-
-                            <div>
-                                <label for="message" class="block text-sm font-medium text-slate-300 mb-2">Message</label>
-                                <textarea id="message" rows="4" required class="w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-colors resize-none" placeholder="Write your message here..."></textarea>
-                            </div>
-
-                            <button type="submit" class="w-full py-3.5 rounded-xl bg-cyan-500 text-slate-950 font-bold hover:bg-cyan-400 transition-all shadow-lg shadow-cyan-500/20">
-                                Send Message
-                            </button>
-                        </form>
-                    </div>
-                </div>
+        <!-- Newsletter & Enterprise Lead Capture -->
+        <section class="glass-card rounded-2xl p-8 border border-gray-200 dark:border-gray-800 text-center space-y-4 max-w-3xl mx-auto">
+            <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 rounded-full flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-paper-plane"></i>
             </div>
+            <h3 class="text-xl font-bold">Get Monthly B2B Software Pricing Reports</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400 max-w-md mx-auto">
+                Join 8,500+ CTOs receiving our quarterly cloud benchmark stats and hidden SaaS discount alerts.
+            </p>
+            <form onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
+                <input type="email" required placeholder="Enter work email..." class="flex-1 px-4 py-2.5 text-xs bg-white dark:bg-slate-900 border border-gray-300 dark:border-gray-700 rounded-xl outline-none focus:border-brand-500">
+                <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow">
+                    Subscribe Free
+                </button>
+            </form>
         </section>
 
     </main>
 
     <!-- Footer -->
-    <footer class="py-8 bg-slate-950 border-t border-slate-800 text-center text-slate-500 text-sm">
-        <div class="max-w-7xl mx-auto px-4">
-            <p>&copy; <span id="year"></span> Prasun Neupane. All rights reserved.</p>
+    <footer class="bg-slate-900 text-gray-400 border-t border-slate-800 mt-16 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-3">
+                <div class="flex items-center gap-2 text-white font-bold text-base">
+                    <i class="fa-solid fa-layer-group text-brand-500"></i> StackCraft B2B
+                </div>
+                <p class="text-gray-400 leading-relaxed">
+                    Independent SaaS benchmarking & B2B cloud software analysis engine. Built for engineering teams and modern enterprise IT buyers.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-3">Popular Categories</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-white transition">Managed Cloud Hosting</a></li>
+                    <li><a href="#" class="hover:text-white transition">Enterprise CRM Software</a></li>
+                    <li><a href="#" class="hover:text-white transition">Zero Trust Security</a></li>
+                    <li><a href="#" class="hover:text-white transition">Developer APIs & Billing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-3">Monetization & Legal</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-white transition">Affiliate Disclaimer</a></li>
+                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-white transition">Partner With Us</a></li>
+                </ul>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-white font-semibold">Nepal Office & Global Reach</h4>
+                <p>Kathmandu, Nepal & Delaware, USA</p>
+                <div class="flex gap-3 text-lg">
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-slate-800 py-4 text-center text-gray-500 text-[11px]">
+            © 2026 StackCraft B2B. All rights reserved. Registered under prasunneupane.com.np network.
         </div>
     </footer>
 
-    <!-- Interactive Script -->
-    <script>
-        // Set dynamic current year in footer
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        // Mobile Menu Toggle logic
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuIcon = document.getElementById('menu-icon');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            const isHidden = mobileMenu.classList.contains('hidden');
-            if (isHidden) {
-                mobileMenu.classList.remove('hidden');
-                menuIcon.classList.remove('fa-bars');
-                menuIcon.classList.add('fa-xmark');
-            } else {
-                mobileMenu.classList.add('hidden');
-                menuIcon.classList.remove('fa-xmark');
-                menuIcon.classList.add('fa-bars');
-            }
-        });
-
-        // Close mobile drawer when link clicked
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                menuIcon.classList.remove('fa-xmark');
-                menuIcon.classList.add('fa-bars');
-            });
-        });
-
-        // Contact Form Submission with Custom Toast Feedback (replacing native alert)
-        const contactForm = document.getElementById('contact-form');
-        const toastContainer = document.getElementById('toast-container');
-
-        function showToast(message, type = 'success') {
-            const toast = document.createElement('div');
-            toast.className = `px-5 py-3.5 rounded-xl shadow-xl text-sm font-medium text-white flex items-center gap-3 transition-all transform translate-y-5 opacity-0 ${
-                type === 'success' ? 'bg-slate-800 border border-cyan-500/50 text-cyan-300' : 'bg-red-950 border border-red-500/50 text-red-200'
-            }`;
+    <!-- Compare Side-by-Side Modal -->
+    <div id="compareModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 border border-gray-200 dark:border-gray-800 rounded-2xl max-w-5xl w-full p-6 space-y-6 shadow-2xl relative my-8">
+            <button onclick="closeCompareModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
             
-            toast.innerHTML = `
-                <i class="fa-solid ${type === 'success' ? 'fa-circle-check text-cyan-400' : 'fa-circle-exclamation text-red-400'} text-lg"></i>
-                <span>${message}</span>
-            `;
+            <div class="border-b border-gray-200 dark:border-gray-800 pb-3">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-code-compare text-brand-600"></i> Side-by-Side B2B Software Comparison
+                </h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Comparing technical specifications and pricing tiers.</p>
+            </div>
 
-            toastContainer.appendChild(toast);
+            <div id="compareTableContainer" class="overflow-x-auto">
+                <!-- Javascript populates comparison table here -->
+            </div>
+        </div>
+    </div>
 
-            // Animate in
-            setTimeout(() => {
-                toast.classList.remove('translate-y-5', 'opacity-0');
-            }, 10);
+    <!-- Submit Tool Modal -->
+    <div id="submitModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-gray-200 dark:border-gray-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+            <button onclick="closeModal('submitModal')" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-bold">List Your B2B SaaS Product</h3>
+            <p class="text-xs text-gray-500">Submit your software tool to reach 50,000+ monthly enterprise buyers.</p>
 
-            // Remove after 4s
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 4000);
+            <form onsubmit="handleFormSubmit(event, 'Tool submitted for review!')" class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-semibold mb-1">Company / Product Name</label>
+                    <input type="text" required class="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border rounded-lg outline-none focus:border-brand-500">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Product Website URL</label>
+                    <input type="url" placeholder="https://" required class="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border rounded-lg outline-none focus:border-brand-500">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Category</label>
+                    <select class="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border rounded-lg outline-none">
+                        <option>Cloud & Hosting</option>
+                        <option>CRM & Sales</option>
+                        <option>Developer Tools</option>
+                        <option>Cybersecurity</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Work Email</label>
+                    <input type="email" required class="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border rounded-lg outline-none">
+                </div>
+                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-2.5 rounded-lg transition">Submit Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Get Enterprise Quote Modal -->
+    <div id="quoteModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-gray-200 dark:border-gray-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+            <button onclick="closeModal('quoteModal')" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-bold flex items-center gap-2">
+                <i class="fa-solid fa-building text-brand-600"></i> Custom Enterprise Quote
+            </h3>
+            <p class="text-xs text-gray-500">Receive verified vendor proposals and volume discount options.</p>
+
+            <form onsubmit="handleFormSubmit(event, 'Quote request sent to vendor network!')" class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-semibold mb-1">Full Name</label>
+                    <input type="text" required class="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border rounded-lg outline-none">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Work Email</label>
+                    <input type="email" required placeholder="name@company.com" class="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border rounded-lg outline-none">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Company Name & Team Size</label>
+                    <input type="text" placeholder="e.g. Acme Corp (50 employees)" required class="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border rounded-lg outline-none">
+                </div>
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg transition">Request Quotes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white border border-brand-500 px-4 py-3 rounded-xl text-xs font-semibold shadow-2xl hidden items-center gap-2 z-50 transition-all">
+        <i class="fa-solid fa-circle-check text-brand-400 text-sm"></i>
+        <span id="toastMsg">Action completed successfully</span>
+    </div>
+
+    <!-- Application JavaScript Logic -->
+    <script>
+        // Database of B2B Software Tools
+        const b2bTools = [
+            {
+                id: 'aws',
+                name: 'AWS Cloud Compute',
+                category: 'cloud',
+                categoryLabel: 'Cloud & Hosting',
+                badge: 'Industry Standard',
+                badgeColor: 'bg-orange-500/10 text-orange-600 border-orange-500/20',
+                rating: 4.8,
+                reviews: 4210,
+                priceUSD: 29.00,
+                pricingPeriod: '/mo base',
+                description: 'Scalable cloud infrastructure, virtual servers (EC2), and S3 storage for high-growth tech platforms.',
+                features: ['Auto-scaling EC2', '99.99% Uptime SLA', 'Global Edge Regions', 'Pay-as-you-go'],
+                pros: ['Massive global ecosystem', 'Unmatched enterprise scale'],
+                cons: ['Complex pricing structure'],
+                referralUrl: '#affiliate-aws'
+            },
+            {
+                id: 'cloudflare',
+                name: 'Cloudflare Enterprise',
+                category: 'security',
+                categoryLabel: 'Cybersecurity & CDN',
+                badge: 'Top Security Pick',
+                badgeColor: 'bg-amber-500/10 text-amber-600 border-amber-500/20',
+                rating: 4.9,
+                reviews: 3890,
+                priceUSD: 20.00,
+                pricingPeriod: '/user /mo',
+                description: 'Zero Trust Network Access, enterprise DDoS protection, and hyper-fast global Content Delivery Network.',
+                features: ['WAF & Bot Mitigation', 'Zero Trust Architecture', 'Serverless Edge Workers', '100% SLA Guarantee'],
+                pros: ['Instant DNS updates', 'Generous free tier'],
+                cons: ['Enterprise plans require sales call'],
+                referralUrl: '#affiliate-cloudflare'
+            },
+            {
+                id: 'hubspot',
+                name: 'HubSpot CRM Suite',
+                category: 'crm',
+                categoryLabel: 'CRM & Sales',
+                badge: 'Best for Sales',
+                badgeColor: 'bg-red-500/10 text-red-600 border-red-500/20',
+                rating: 4.7,
+                reviews: 2840,
+                priceUSD: 45.00,
+                pricingPeriod: '/seat /mo',
+                description: 'All-in-one customer relationship management, deal pipelines, and automated email marketing engine.',
+                features: ['Automated Pipelines', 'Contact Attribution', 'Live Chat Support', 'Custom Dashboard'],
+                pros: ['Super intuitive UX', 'Great training academy'],
+                cons: ['Gets expensive as contacts grow'],
+                referralUrl: '#affiliate-hubspot'
+            },
+            {
+                id: 'stripe',
+                name: 'Stripe Payments Platform',
+                category: 'fintech',
+                categoryLabel: 'Payments & Billing',
+                badge: 'Best Developer API',
+                badgeColor: 'bg-indigo-500/10 text-indigo-600 border-indigo-500/20',
+                rating: 4.9,
+                reviews: 5120,
+                priceUSD: 0.00,
+                pricingPeriod: '2.9% + 30¢ per sale',
+                description: 'Global financial infrastructure powering online checkout, recurring subscriptions, and billing platforms.',
+                features: ['Instant Checkout API', 'Multi-currency support', 'Billing Engine', 'Fraud Detection AI'],
+                pros: ['Unmatched developer docs', 'Seamless checkout UI'],
+                cons: ['Dispute fees apply'],
+                referralUrl: '#affiliate-stripe'
+            },
+            {
+                id: 'jira',
+                name: 'Jira Enterprise',
+                category: 'dev',
+                categoryLabel: 'Developer Tools',
+                badge: 'Agile Standard',
+                badgeColor: 'bg-blue-500/10 text-blue-600 border-blue-500/20',
+                rating: 4.6,
+                reviews: 1980,
+                priceUSD: 7.75,
+                pricingPeriod: '/user /mo',
+                description: 'Project tracking software engineered for agile development teams, sprint planning, and bug reporting.',
+                features: ['Kanban & Scrum Boards', 'Roadmap Visualization', 'GitHub Integration', 'Custom Workflows'],
+                pros: ['Deep developer integrations', 'Customizable fields'],
+                cons: ['Steep learning curve'],
+                referralUrl: '#affiliate-jira'
+            },
+            {
+                id: 'hostinger',
+                name: 'Hostinger Enterprise Cloud',
+                category: 'cloud',
+                categoryLabel: 'Cloud & Hosting',
+                badge: 'Best Value',
+                badgeColor: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20',
+                rating: 4.8,
+                reviews: 3100,
+                priceUSD: 9.99,
+                pricingPeriod: '/mo starting',
+                description: 'High-performance cloud server hosting powered by NVMe storage, dedicated IP addresses, and free SSL.',
+                features: ['Dedicated Resources', 'Daily Data Backups', 'Free Domain & SSL', 'NVMe Speed Boost'],
+                pros: ['Incredible price-to-performance', 'Easy hPanel interface'],
+                cons: ['Renewal rates higher than initial promo'],
+                referralUrl: '#affiliate-hostinger'
+            }
+        ];
+
+        // Global State
+        let currentCurrency = 'USD';
+        let currencyRates = { USD: 1, NPR: 133.5, EUR: 0.92 };
+        let currencySymbols = { USD: '$', NPR: 'Rs ', EUR: '€' };
+        let compareList = [];
+        let activeCategory = 'all';
+        let selectedSla = '99.9';
+        let roiChartInstance = null;
+
+        // On Page Load Initialization
+        window.onload = function() {
+            renderToolsGrid(b2bTools);
+            initRoiChart();
+            updateCalculator();
+        };
+
+        // Dark Mode Toggle Logic
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
         }
 
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const message = document.getElementById('message').value;
+        // Render Tool Cards
+        function renderToolsGrid(tools) {
+            const container = document.getElementById('toolsGrid');
+            container.innerHTML = '';
 
-            if (name && email && message) {
-                showToast(`Thank you, ${name}! Your message has been sent successfully.`);
-                contactForm.reset();
-            } else {
-                showToast('Please fill out all fields.', 'error');
+            if (tools.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full py-12 text-center text-gray-500">
+                        <i class="fa-solid fa-ghost text-4xl mb-3"></i>
+                        <p class="font-semibold text-sm">No software matching your search criteria.</p>
+                    </div>
+                `;
+                return;
             }
-        });
+
+            tools.forEach(tool => {
+                const convertedPrice = (tool.priceUSD * currencyRates[currentCurrency]).toFixed(2);
+                const isCompared = compareList.includes(tool.id);
+
+                const card = document.createElement('div');
+                card.className = "glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:shadow-xl transition border border-gray-200 dark:border-gray-800 relative group";
+                card.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${tool.badgeColor}">
+                                    ${tool.badge}
+                                </span>
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white mt-1.5">${tool.name}</h3>
+                                <p class="text-[11px] text-gray-500 dark:text-gray-400">${tool.categoryLabel}</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-lg font-extrabold text-brand-600 dark:text-brand-400 font-mono">
+                                    ${tool.priceUSD === 0 ? 'Usage Based' : currencySymbols[currentCurrency] + convertedPrice}
+                                </div>
+                                <div class="text-[10px] text-gray-400">${tool.pricingPeriod}</div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-gray-600 dark:text-gray-300 line-clamp-2">${tool.description}</p>
+
+                        <div class="space-y-1.5 pt-2 border-t border-gray-100 dark:border-gray-800">
+                            ${tool.features.map(f => `
+                                <div class="text-[11px] text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-check text-emerald-500 text-[10px]"></i> ${f}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between gap-2">
+                        <button onclick="toggleCompare('${tool.id}')" class="text-xs font-semibold px-3 py-2 rounded-lg border transition ${isCompared ? 'bg-brand-600 text-white border-brand-600' : 'border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-300'}">
+                            <i class="fa-solid fa-sliders text-[10px] mr-1"></i> ${isCompared ? 'Added' : 'Compare'}
+                        </button>
+
+                        <a href="${tool.referralUrl}" onclick="trackAdClick('${tool.name} Affiliate Button')" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition shadow flex items-center gap-1.5">
+                            Visit Site <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Real-time Search Handler
+        function handleSearch(query) {
+            const q = query.toLowerCase();
+            const filtered = b2bTools.filter(t => 
+                t.name.toLowerCase().includes(q) || 
+                t.description.toLowerCase().includes(q) ||
+                t.categoryLabel.toLowerCase().includes(q)
+            );
+            renderToolsGrid(filtered);
+        }
+
+        // Category Filter
+        function filterCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-600', 'text-white');
+                btn.classList.add('bg-gray-100', 'dark:bg-slate-800', 'text-gray-600', 'dark:text-gray-300');
+            });
+            event.target.classList.remove('bg-gray-100', 'dark:bg-slate-800', 'text-gray-600', 'dark:text-gray-300');
+            event.target.classList.add('bg-brand-600', 'text-white');
+
+            if (cat === 'all') {
+                renderToolsGrid(b2bTools);
+            } else {
+                renderToolsGrid(b2bTools.filter(t => t.category === cat));
+            }
+        }
+
+        // Sorting Logic
+        function sortTools(type) {
+            let sorted = [...b2bTools];
+            if (type === 'rating') {
+                sorted.sort((a,b) => b.rating - a.rating);
+            } else if (type === 'price-low') {
+                sorted.sort((a,b) => a.priceUSD - b.priceUSD);
+            } else if (type === 'price-high') {
+                sorted.sort((a,b) => b.priceUSD - a.priceUSD);
+            }
+            renderToolsGrid(sorted);
+        }
+
+        // Currency Converter
+        function changeCurrency(val) {
+            currentCurrency = val;
+            renderToolsGrid(b2bTools);
+            updateCalculator();
+            showToast(`Currency changed to ${val}`);
+        }
+
+        // Side-by-Side Comparison Modal Toggle
+        function toggleCompare(id) {
+            const index = compareList.indexOf(id);
+            if (index > -1) {
+                compareList.splice(index, 1);
+            } else {
+                if (compareList.length >= 3) {
+                    showToast("Maximum 3 tools can be compared at once.");
+                    return;
+                }
+                compareList.push(id);
+            }
+            document.getElementById('compareCountBadge').innerText = compareList.length;
+            renderToolsGrid(b2bTools);
+        }
+
+        function openCompareModal() {
+            if (compareList.length === 0) {
+                showToast("Please select at least 1 tool using the 'Compare' button.");
+                return;
+            }
+
+            const container = document.getElementById('compareTableContainer');
+            const selectedObjects = b2bTools.filter(t => compareList.includes(t.id));
+
+            container.innerHTML = `
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="border-b border-gray-200 dark:border-gray-800">
+                            <th class="p-3 bg-gray-50 dark:bg-slate-800/50">Feature / Spec</th>
+                            ${selectedObjects.map(o => `
+                                <th class="p-3 font-bold text-sm text-brand-600 dark:text-brand-400">${o.name}</th>
+                            `).join('')}
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+                        <tr>
+                            <td class="p-3 font-semibold bg-gray-50 dark:bg-slate-800/50">Base Price</td>
+                            ${selectedObjects.map(o => `<td class="p-3 font-mono font-bold">${currencySymbols[currentCurrency]}${(o.priceUSD * currencyRates[currentCurrency]).toFixed(2)} ${o.pricingPeriod}</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold bg-gray-50 dark:bg-slate-800/50">Rating & Reviews</td>
+                            ${selectedObjects.map(o => `<td class="p-3"><i class="fa-solid fa-star text-amber-400 mr-1"></i>${o.rating} (${o.reviews} reviews)</td>`).join('')}
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold bg-gray-50 dark:bg-slate-800/50">Core Capabilities</td>
+                            ${selectedObjects.map(o => `
+                                <td class="p-3">
+                                    <ul class="space-y-1">
+                                        ${o.features.map(f => `<li>• ${f}</li>`).join('')}
+                                    </ul>
+                                </td>
+                            `).join('')}
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold bg-gray-50 dark:bg-slate-800/50">Top Advantages</td>
+                            ${selectedObjects.map(o => `
+                                <td class="p-3 text-emerald-600 dark:text-emerald-400">
+                                    ${o.pros.join(', ')}
+                                </td>
+                            `).join('')}
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+
+            document.getElementById('compareModal').classList.remove('hidden');
+            document.getElementById('compareModal').classList.add('flex');
+        }
+
+        function closeCompareModal() {
+            document.getElementById('compareModal').classList.add('hidden');
+            document.getElementById('compareModal').classList.remove('flex');
+        }
+
+        // SLA Switcher for ROI Calc
+        function setSla(val) {
+            selectedSla = val;
+            document.querySelectorAll('.sla-btn').forEach(btn => {
+                btn.classList.remove('border-brand-600', 'bg-brand-50', 'text-brand-600', 'dark:bg-brand-900/40', 'dark:text-brand-300');
+                btn.classList.add('border-gray-200', 'dark:border-gray-700', 'text-gray-600', 'dark:text-gray-400');
+            });
+            event.target.classList.remove('border-gray-200', 'dark:border-gray-700', 'text-gray-600', 'dark:text-gray-400');
+            event.target.classList.add('border-brand-600', 'bg-brand-50', 'text-brand-600', 'dark:bg-brand-900/40', 'dark:text-brand-300');
+            updateCalculator();
+        }
+
+        // Financial Engineering ROI Estimator Calculation
+        function updateCalculator() {
+            const seats = parseInt(document.getElementById('seatSlider').value);
+            const traffic = parseInt(document.getElementById('trafficSlider').value); // in Millions
+            const storage = parseInt(document.getElementById('storageSlider').value); // GB
+
+            // Update Display Labels
+            document.getElementById('seatCountVal').innerText = `${seats} Seats`;
+            document.getElementById('trafficVal').innerText = `${traffic} Million`;
+            document.getElementById('storageVal').innerText = `${storage} GB`;
+
+            // Math Models
+            // Self-Hosted: Heavy Sysadmin Ops + Server hardware + Maintenance
+            let selfHostMonthlyUSD = 800 + (seats * 15) + (traffic * 80) + (storage * 0.4);
+            if (selectedSla === '99.99') selfHostMonthlyUSD *= 1.35;
+            if (selectedSla === '99.999') selfHostMonthlyUSD *= 1.75;
+
+            // Managed B2B SaaS Cloud
+            let saasMonthlyUSD = 200 + (seats * 25) + (traffic * 35) + (storage * 0.15);
+
+            const selfHostCostConverted = (selfHostMonthlyUSD * currencyRates[currentCurrency]).toFixed(0);
+            const saasCostConverted = (saasMonthlyUSD * currencyRates[currentCurrency]).toFixed(0);
+            const annualSavingsConverted = ((selfHostMonthlyUSD - saasMonthlyUSD) * 12 * currencyRates[currentCurrency]).toFixed(0);
+
+            document.getElementById('selfHostCost').innerText = `${currencySymbols[currentCurrency]}${Number(selfHostCostConverted).toLocaleString()}/mo`;
+            document.getElementById('saasCost').innerText = `${currencySymbols[currentCurrency]}${Number(saasCostConverted).toLocaleString()}/mo`;
+            document.getElementById('savingsVal').innerText = `${currencySymbols[currentCurrency]}${Number(annualSavingsConverted).toLocaleString()} / year`;
+
+            // Update Chart.js Visual
+            if (roiChartInstance) {
+                roiChartInstance.data.datasets[0].data = [selfHostMonthlyUSD, saasMonthlyUSD];
+                roiChartInstance.update();
+            }
+        }
+
+        // Initialize Chart.js Visualization
+        function initRoiChart() {
+            const ctx = document.getElementById('roiChart').getContext('2d');
+            roiChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Self-Hosted On-Prem', 'Managed B2B Cloud SaaS'],
+                    datasets: [{
+                        data: [1450, 890],
+                        backgroundColor: ['#ef4444', '#3b82f6'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            ticks: { color: '#9ca3af', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.05)' }
+                        },
+                        x: {
+                            ticks: { color: '#9ca3af', font: { size: 10 } },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Affiliate / Ad Click Tracking Simulator
+        function trackAdClick(adTitle) {
+            showToast(`Tracked click event for: ${adTitle}`);
+        }
+
+        // Modal Helpers
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            document.getElementById(id).classList.add('flex');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.getElementById(id).classList.remove('flex');
+        }
+
+        function handleFormSubmit(e, message) {
+            e.preventDefault();
+            closeModal('submitModal');
+            closeModal('quoteModal');
+            showToast(message);
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            showToast("Subscribed! You will receive our next quarterly cloud report.");
+            e.target.reset();
+        }
+
+        // Toast Notification System
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
     </script>
+
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9419487415526036"
      crossorigin="anonymous"></script>
    
